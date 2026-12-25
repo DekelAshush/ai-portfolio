@@ -4,8 +4,9 @@ export const projects: Project[] = [
   {
     id: "1",
     title: "PlayStre",
+    category: "shippedWeb",
     description:
-      "AI-powered game creation for creators with no dev background: describe the game you want, get a playable foundation, then refine, play, and share. Next.js front end, Python/Flask API, OpenRouter for model calls.",
+      "AI-powered game creation for creators with no dev background: describe the game you want, get a playable foundation, then refine, play, and share. Next.js front end, Python/Flask API, OpenRouter for model calls. Art is generated with Nano Banana 2, game code with Claude Sonnet 4.6, and music with Lyria 3. Email goes through Resend, payments through Stripe, and scheduling through Calendly.",
     videoSrc: "/Playstre.mp4",
     icon: "playstre",
     iconImage: "/projectsIcon/playstre.png",
@@ -17,6 +18,12 @@ export const projects: Project[] = [
       "Flask",
       "MongoDB",
       "OpenRouter",
+      "Nano Banana 2",
+      "Claude Sonnet 4.6",
+      "Lyria 3",
+      "Resend",
+      "Stripe",
+      "Calendly",
     ],
     projectUrl: "https://playstre.ai",
     betaUrl: "https://buy.stripe.com/4gMdR9dKe3vX1OL1vMa3u00",
@@ -28,6 +35,7 @@ export const projects: Project[] = [
   {
     id: "2",
     title: "AI Job Assistant",
+    category: "shippedWeb",
     description:
       "Searches for job listings from major job boards, scores how well each role matches your profile using AI, and helps you track applications through a structured job-search pipeline. It also analyzes job descriptions, extracts resume content, and organizes opportunities so you can manage your search more efficiently.",
     videoSrc: "/ai_job_assistant.mp4",
@@ -50,6 +58,7 @@ export const projects: Project[] = [
   {
     id: "3",
     title: "WeatherApp",
+    category: "shippedWeb",
     description:
       "A full-stack Weather App that lets users search for weather by city, ZIP code, or GPS location. It provides real-time weather data and supports creating, reading, updating, and deleting saved weather records with input validation and persistent storage.",
     videoSrc: "/weatherApp.mp4",
@@ -71,6 +80,7 @@ export const projects: Project[] = [
   {
     id: "4",
     title: "Face Recognition",
+    category: "shippedWeb",
     description:
       "A full-stack web application that detects faces in images using the Clarifai AI API.",
     videoSrc: "/faceRecognition.mp4",
@@ -93,8 +103,31 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/DekelAshush/Face-recognition-new",
   },
   {
+    id: "8",
+    title: "Hotel 48",
+    category: "shippedWeb",
+    description:
+      "A live Hebrew and English site for Hotel 48 in Be'er Sheva’s Old City. Guests can browse rooms, check availability, and book directly. Rates and reservations go through Smoobu. Payment and online digital invoices go through GreenInvoice. The site also includes a Shabbat Chatan stay flow for families.",
+    previewImage: "/projectsVideos/hotel48.jpg",
+    icon: "hotel48",
+    iconImage: "/projectsIcon/hotel48.png",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "next-intl",
+      "Smoobu API",
+      "GreenInvoice",
+      "Resend",
+      "Nodemailer",
+    ],
+    projectUrl: "https://oldcityhotel48.co.il/he",
+    githubPrivate: true,
+  },
+  {
     id: "5",
     title: "SoulDigits",
+    category: "shippedWeb",
     description:
       "A live website for Doris’s professional numerology practice. Built with Doris to present her services, background, and how to get in touch. The customer site is in Hebrew for now, with a clear path from the homepage through services, recommendations, and contact. WhatsApp messages go through a Cloudflare Worker.",
     previewImage: "/projectsVideos/soul-digits.jpg",
@@ -116,6 +149,7 @@ export const projects: Project[] = [
   {
     id: "7",
     title: "MORE Apartments",
+    category: "shippedWeb",
     description:
       "A live bilingual site for short-stay apartments in Be'er Sheva. Guests browse the apartments and check dates and availability through the Smoobu API. The Next.js frontend is in Hebrew and English, and an Express API handles rates and scheduling.",
     previewImage: "/projectsVideos/more-apartments.jpg",
@@ -135,8 +169,29 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/DekelAshush/MOREapartments",
   },
   {
+    id: "9",
+    title: "PazExpense",
+    category: "shippedWeb",
+    description:
+      "A bilingual household finance app. Two people can share one monthly expense list, attach receipts, and keep a single total. After sign-in, separate apps cover deductible expenses and a broker backtest.",
+    previewImage: "/projectsVideos/pazexpense.jpg",
+    icon: "pazExpense",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "next-intl",
+      "Supabase",
+      "Node.js",
+    ],
+    projectUrl: "https://pazexpense.vercel.app/he",
+    githubPrivate: true,
+  },
+  {
     id: "6",
     title: "RoboFriends",
+    category: "shippedWeb",
     description:
       "RoboFriends is a React app that fetches robot profiles from an API and includes search, filtering, and a responsive layout. Built with Vite and the Tachyons CSS toolkit, it was deployed to GitHub Pages using gh-pages. This was my first React project, and I was genuinely excited to build it because it represents the beginning of my development journey, my learning process, and the progress I have made since then.",
     previewImage: "/projectsVideos/Robo.png",
@@ -151,5 +206,77 @@ export const projects: Project[] = [
     ],
     projectUrl: "https://dekelashush.github.io/RobotFriend/",
     githubUrl: "https://github.com/DekelAshush/RobotFriend",
+  },
+  {
+    id: "10",
+    title: "Encrypted Client/Server",
+    category: "coursework",
+    description:
+      "A Python client and server that use RSA encryption for the connection. Enc_Socket holds the working code and protocol notes. MMN 16 holds the assignment write-up and project documentation for the same work.",
+    icon: "encSocket",
+    technologies: ["Python", "RSA", "Sockets", "Cryptography"],
+    githubUrl: "https://github.com/DekelAshush/Enc_Socket",
+    docsPrivate: true,
+  },
+  {
+    id: "11",
+    title: "Assembler Demo",
+    category: "coursework",
+    description:
+      "Final project for a systems-programming lab: a compiler for a 14-instruction assembly language aimed at an imaginary 14-bit CPU. It expands macros and writes the encoded output files.",
+    icon: "assemblerDemo",
+    technologies: ["C", "Assembly", "Linux"],
+    githubUrl: "https://github.com/DekelAshush/assembler-demo",
+    liveDemoUrl: "https://youtu.be/1Ym07igbhTA",
+  },
+  {
+    id: "12",
+    title: "MIPS Assembly",
+    category: "coursework",
+    description:
+      "Two MIPS assembly assignments: one prints a shrinking string, and the other validates and converts octal digit pairs from a character string.",
+    icon: "assemblyMips",
+    technologies: ["Assembly", "MIPS"],
+    githubUrl: "https://github.com/DekelAshush/Assembly_mips",
+  },
+  {
+    id: "13",
+    title: "Tic-Tac-Toe",
+    category: "coursework",
+    description:
+      "A simple Tic-Tac-Toe game written in Python.",
+    icon: "ticTacToe",
+    technologies: ["Python"],
+    githubUrl: "https://github.com/DekelAshush/Tic-Tac-Toe",
+  },
+  {
+    id: "14",
+    title: "Calendar App",
+    category: "coursework",
+    description:
+      "A Java calendar app that lets you save text on a specific date.",
+    icon: "calendarApp",
+    technologies: ["Java"],
+    githubUrl: "https://github.com/DekelAshush/CalenderApp",
+  },
+  {
+    id: "15",
+    title: "Trivia Game",
+    category: "coursework",
+    description:
+      "A Java trivia game that loads questions and four answers from a text file, then randomizes both the questions and the answer order.",
+    icon: "triviaGame",
+    technologies: ["Java"],
+    githubUrl: "https://github.com/DekelAshush/TriviaGame",
+  },
+  {
+    id: "16",
+    title: "Hangman",
+    category: "coursework",
+    description:
+      "A Hangman game built with JavaFX. Words are loaded from a text file.",
+    icon: "hangman",
+    technologies: ["Java", "JavaFX"],
+    githubUrl: "https://github.com/DekelAshush/HangingMan-Game",
   },
 ];
