@@ -1,5 +1,5 @@
-import { ProjectsSection } from "@/app/_components/ProjectsSection";
-import { SiteFooter } from "@/app/_components/SiteFooter";
+import { ProjectsShowcase } from "@/app/_components/ProjectsShowcase";
+import { ContactFooter } from "@/app/_components/ContactFooter";
 import { AIChatDrawer } from "@/app/_components/AIChatDrawer";
 
 export default function Home() {
@@ -21,8 +21,8 @@ export default function Home() {
         </div>
       </header>
 
-      <ProjectsSection />
-      <SiteFooter />
+      <ProjectsShowcase />
+      <ContactFooter />
       <AIChatDrawer />
     </div>
   );

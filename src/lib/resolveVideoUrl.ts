@@ -7,7 +7,8 @@
  * `NEXT_PUBLIC_PORTFOLIO_VIDEOS_BUCKET` are set, relative paths become
  * `/storage/v1/object/public/{bucket}/...` URLs.
  *
- * **Otherwise** — relative paths are used as static files from `public/`.
+ * **Otherwise** — bare filenames like `/foo.mp4` are served from
+ * `public/projectsVideos/`; paths with a folder are used as-is from `public/`.
  */
 export function resolveVideoUrl(href: string | undefined): string | undefined {
   if (href == null || href === "" || href === "NA") return undefined;
@@ -26,7 +27,8 @@ export function resolveVideoUrl(href: string | undefined): string | undefined {
     return `${origin}/storage/v1/object/public/${bucket}/${encodePathSegments(key)}`;
   }
 
-  return href;
+  const path = href.replace(/^\//, "");
+  return path.includes("/") ? `/${path}` : `/projectsVideos/${path}`;
 }
 
 /** Encode each path segment for URL (spaces, non-ASCII) without double-encoding `/`. */
