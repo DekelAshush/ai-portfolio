@@ -5,6 +5,7 @@ import {
   Clock,
   Code2,
   ExternalLink,
+  FileText,
   Globe,
   Lock,
   Sparkles,
@@ -43,52 +44,54 @@ export function ProjectCard({ project }: ProjectCardProps) {
     project.videoSrc != null &&
     project.videoSrc !== "" &&
     project.videoSrc !== "NA";
+  const hasMedia = Boolean(project.previewImage) || hasVideo;
 
   return (
     <article className="group relative overflow-hidden rounded-xl border border-zinc-800/80 bg-zinc-900/50 backdrop-blur-sm transition-all duration-300 hover:border-emerald-500/40 hover:shadow-[0_0_30px_-5px_rgba(16,185,129,0.15)]">
-      {/* Video container */}
-      <div className="relative aspect-video w-full overflow-hidden bg-zinc-950">
-        {project.previewImage ? (
-          <Image
-            src={project.previewImage}
-            alt=""
-            fill
-            className="object-contain transition-transform duration-500 group-hover:scale-105"
-            sizes="(max-width: 768px) 100vw, 640px"
-          />
-        ) : hasVideo && videoPlaybackUrl ? (
-          <>
-            <video
-              src={videoPlaybackUrl}
-              muted
-              loop
-              playsInline
-              autoPlay
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              onError={(e) => {
-                const target = e.target as HTMLVideoElement;
-                target.style.display = "none";
-                const fallback = target.nextElementSibling;
-                if (fallback) (fallback as HTMLElement).style.display = "flex";
-              }}
+      {hasMedia ? (
+        <div className="relative aspect-video w-full overflow-hidden bg-zinc-950">
+          {project.previewImage ? (
+            <Image
+              src={project.previewImage}
+              alt=""
+              fill
+              className="object-contain transition-transform duration-500 group-hover:scale-105"
+              sizes="(max-width: 768px) 100vw, 640px"
             />
-            <div
-              className="absolute inset-0 hidden items-center justify-center bg-linear-to-br from-zinc-900 via-zinc-800 to-zinc-900"
-              style={{ display: "none" }}
-            >
+          ) : hasVideo && videoPlaybackUrl ? (
+            <>
+              <video
+                src={videoPlaybackUrl}
+                muted
+                loop
+                playsInline
+                autoPlay
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                onError={(e) => {
+                  const target = e.target as HTMLVideoElement;
+                  target.style.display = "none";
+                  const fallback = target.nextElementSibling;
+                  if (fallback) (fallback as HTMLElement).style.display = "flex";
+                }}
+              />
+              <div
+                className="absolute inset-0 hidden items-center justify-center bg-linear-to-br from-zinc-900 via-zinc-800 to-zinc-900"
+                style={{ display: "none" }}
+              >
+                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-zinc-600/50 bg-zinc-800/50">
+                  <span className="text-2xl font-bold text-zinc-500">▶</span>
+                </div>
+              </div>
+            </>
+          ) : hasVideo && !project.previewImage ? (
+            <div className="absolute inset-0 flex items-center justify-center bg-linear-to-br from-zinc-900 via-zinc-800 to-zinc-900">
               <div className="flex h-16 w-16 items-center justify-center rounded-full border border-zinc-600/50 bg-zinc-800/50">
                 <span className="text-2xl font-bold text-zinc-500">▶</span>
               </div>
             </div>
-          </>
-        ) : hasVideo && !project.previewImage ? (
-          <div className="absolute inset-0 flex items-center justify-center bg-linear-to-br from-zinc-900 via-zinc-800 to-zinc-900">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full border border-zinc-600/50 bg-zinc-800/50">
-              <span className="text-2xl font-bold text-zinc-500">▶</span>
-            </div>
-          </div>
-        ) : null}
-      </div>
+          ) : null}
+        </div>
+      ) : null}
 
       <div className="flex flex-col gap-4 p-5">
         <div>
@@ -189,6 +192,26 @@ export function ProjectCard({ project }: ProjectCardProps) {
             >
               <Lock className="h-3.5 w-3.5 shrink-0" />
               Private repository
+            </span>
+          )}
+          {project.docsUrl && !project.docsPrivate && (
+            <a
+              href={project.docsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-600/60 bg-zinc-800/40 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-all hover:border-zinc-500 hover:bg-zinc-700/40"
+            >
+              <FileText className="h-3.5 w-3.5 shrink-0" />
+              Project docs
+            </a>
+          )}
+          {project.docsPrivate && (
+            <span
+              className="inline-flex cursor-default items-center gap-1.5 rounded-lg border border-dashed border-zinc-600/50 bg-zinc-900/40 px-3 py-1.5 text-xs font-medium text-zinc-500"
+              title="Project documentation is not public"
+            >
+              <FileText className="h-3.5 w-3.5 shrink-0" />
+              Private docs
             </span>
           )}
           {project.linkedinUrl && (
